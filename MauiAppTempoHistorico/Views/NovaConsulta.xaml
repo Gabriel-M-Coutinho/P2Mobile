@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Requisitos 1 e 2: consulta a OpenWeather, grava no SQLite e mostra o cartão customizado.
+     Layout adaptado da MainPage do AppTempoAgora (Entry + botão Pesquisar + ActivityIndicator).
+     Shell.NavBarIsVisible="False" esconde a barra nativa; o cabeçalho azul com "Voltar" é feito aqui. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:Views="clr-namespace:MauiAppTempoHistorico.Views"
+             x:Class="MauiAppTempoHistorico.Views.NovaConsulta"
+             Title="Nova consulta"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Cabeçalho próprio -->
+        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 0,0,24,24"
+                Padding="12,14" BackgroundColor="{StaticResource Primary}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Button Text="‹ Voltar" BackgroundColor="#33FFFFFF" TextColor="White"
+                        CornerRadius="18" Padding="12,6" Clicked="Button_Clicked_Voltar" />
+                <Label Grid.Column="1" Text="Nova consulta" FontSize="20" FontAttributes="Bold"
+                       TextColor="White" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="16" Spacing="14">
+
+                <!-- Barra de pesquisa dentro de um cartão. -->
+                <Border Style="{StaticResource Cartao}" Padding="8,6">
+                    <Grid ColumnDefinitions="*, Auto" ColumnSpacing="8">
+                        <Entry Grid.Column="0" x:Name="txt_cidade" Placeholder="Digite uma cidade..."
+                               VerticalOptions="Center" Completed="Button_Clicked_Previsao" />
+                        <Button Grid.Column="1" Text="Pesquisar" CornerRadius="20"
+                                Clicked="Button_Clicked_Previsao" />
+                    </Grid>
+                </Border>
+
+                <ActivityIndicator x:Name="ai_carregando" IsRunning="False" IsVisible="False"
+                                   Color="{StaticResource Primary}" />
+
+                <Label x:Name="lbl_status" Style="{StaticResource TextoSecundario}"
+                       HorizontalTextAlignment="Center"
+                       Text="Pesquise uma cidade para ver o tempo agora." />
+
+                <!-- Fica invisível até a primeira consulta dar certo. -->
+                <Views:CartaoTempo x:Name="cartao" IsVisible="False" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

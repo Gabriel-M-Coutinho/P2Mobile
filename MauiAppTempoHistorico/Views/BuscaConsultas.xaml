@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Requisito 3: buscar as consultas já feitas por cidade e por período
+     (data e hora inicial / data e hora final). -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoHistorico.Views.BuscaConsultas"
+             Title="Buscar consultas"
+             Shell.NavBarIsVisible="False">
+    <!-- Shell.NavBarIsVisible="False" esconde a barra nativa; o cabeçalho com "Voltar" é feito aqui. -->
+
+    <Grid RowDefinitions="Auto,*">
+
+    <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 0,0,24,24"
+            Padding="12,14" BackgroundColor="{StaticResource Primary}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Button Text="‹ Voltar" BackgroundColor="#33FFFFFF" TextColor="White"
+                    CornerRadius="18" Padding="12,6" Clicked="Button_Clicked_Voltar" />
+            <Label Grid.Column="1" Text="Buscar consultas" FontSize="20" FontAttributes="Bold"
+                   TextColor="White" VerticalOptions="Center" />
+        </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="10">
+
+        <!-- Filtros dentro de um cartão. -->
+        <Border Grid.Row="0" Style="{StaticResource Cartao}">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Cidade" FontAttributes="Bold" />
+                <Entry x:Name="txt_cidade" Placeholder="Deixe vazio para todas" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                        <Label Text="De" FontAttributes="Bold" />
+                        <DatePicker x:Name="dtp_inicio" Format="dd/MM/yyyy" />
+                        <TimePicker x:Name="tmp_inicio" Format="HH:mm" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label Text="Até" FontAttributes="Bold" />
+                        <DatePicker x:Name="dtp_fim" Format="dd/MM/yyyy" />
+                        <TimePicker x:Name="tmp_fim" Format="HH:mm" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button Text="Buscar" CornerRadius="20" Clicked="Button_Clicked_Buscar" />
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Grid.Row="1" x:Name="lbl_total" Style="{StaticResource TextoSecundario}"
+               Text="Escolha os filtros e toque em Buscar." />
+
+        <!-- Mesmo modelo de item da tela inicial, inclusive com o menu de contexto para remover. -->
+        <ListView Grid.Row="2" x:Name="lst_resultado" HasUnevenRows="True"
+                  SeparatorVisibility="None" SelectionMode="None"
+                  ItemTapped="lst_resultado_ItemTapped">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Remover" IsDestructive="True" Clicked="MenuItem_Clicked_Remover" />
+                        </ViewCell.ContextActions>
+
+                        <Border Style="{StaticResource Cartao}" Margin="0,5" Padding="12">
+                            <Grid ColumnDefinitions="56,*,Auto" ColumnSpacing="12">
+                                <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                        Background="{Binding Degrade}" HeightRequest="56" WidthRequest="56">
+                                    <Image Source="{Binding UrlIcone}" />
+                                </Border>
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Cidade}" FontAttributes="Bold" FontSize="16" />
+                                    <Label Text="{Binding Descricao}" />
+                                    <Label Text="{Binding DataConsulta, StringFormat='{0:dd/MM/yyyy · HH:mm}'}"
+                                           Style="{StaticResource TextoSecundario}" />
+                                    <Label Style="{StaticResource SeloSimulado}" IsVisible="{Binding Simulado}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="{Binding TempCurta}" FontSize="26" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </Grid>
+    </Grid>
+</ContentPage>

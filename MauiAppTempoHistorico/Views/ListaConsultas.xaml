@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Requisito 4: tela inicial com uma ListView das consultas realizadas.
+     Requisito 5: menu de contexto (ContextActions) para remover a consulta do SQLite.
+       - Android: pressione e segure o item.
+       - Windows: clique com o botão direito no item. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoHistorico.Views.ListaConsultas"
+             Title="Histórico de consultas"
+             Shell.NavBarIsVisible="False">
+    <!-- Shell.NavBarIsVisible="False" esconde a barra nativa de título; o cabeçalho é feito na própria tela. -->
+
+    <Grid>
+        <ListView x:Name="lst_consultas"
+                  HasUnevenRows="True"
+                  SeparatorVisibility="None"
+                  SelectionMode="None"
+                  IsPullToRefreshEnabled="True"
+                  Refreshing="lst_consultas_Refreshing"
+                  ItemTapped="lst_consultas_ItemTapped">
+
+            <!-- Cabeçalho: faixa azul com título, total e atalhos. -->
+            <ListView.Header>
+                <Border StrokeThickness="0" StrokeShape="RoundRectangle 0,0,24,24" Padding="20,18"
+                        BackgroundColor="{StaticResource Primary}" Margin="0,0,0,8">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Meu Tempo" FontSize="28" FontAttributes="Bold" TextColor="White" />
+                        <Label x:Name="lbl_total" Text="Nenhuma consulta ainda" TextColor="White" Opacity="0.85" />
+                        <HorizontalStackLayout Spacing="10">
+                            <Button Text="+ Nova consulta" BackgroundColor="White" TextColor="{StaticResource Primary}"
+                                    CornerRadius="20" FontAttributes="Bold" Clicked="Button_Clicked_Nova" />
+                            <Button Text="Buscar" BackgroundColor="#33FFFFFF" TextColor="White"
+                                    CornerRadius="20" Clicked="Button_Clicked_Buscar" />
+                        </HorizontalStackLayout>
+                        <Label Text="Toque para ver detalhes · segure ou clique com o botão direito para remover"
+                               FontSize="11" TextColor="White" Opacity="0.75" />
+                    </VerticalStackLayout>
+                </Border>
+            </ListView.Header>
+
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell>
+                        <!-- Requisito 5: menu de contexto do item. -->
+                        <ViewCell.ContextActions>
+                            <MenuItem Text="Remover" IsDestructive="True" Clicked="MenuItem_Clicked_Remover" />
+                        </ViewCell.ContextActions>
+
+                        <!-- Cada consulta vira um cartão: ícone, cidade, tempo, data e temperatura em destaque. -->
+                        <Border Style="{StaticResource Cartao}" Margin="16,6" Padding="12">
+                            <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="12">
+                                <Border Grid.Column="0" StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                                        Background="{Binding Degrade}" HeightRequest="64" WidthRequest="64">
+                                    <Image Source="{Binding UrlIcone}" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Cidade}" FontAttributes="Bold" FontSize="17" />
+                                    <Label Text="{Binding Descricao}" FontSize="14" />
+                                    <Label Text="{Binding DataConsulta, StringFormat='{0:dd/MM/yyyy · HH:mm}'}"
+                                           Style="{StaticResource TextoSecundario}" />
+                                    <Label Style="{StaticResource SeloSimulado}" IsVisible="{Binding Simulado}" />
+                                </VerticalStackLayout>
+
+                                <Label Grid.Column="2" Text="{Binding TempCurta}" FontSize="30" FontAttributes="Bold"
+                                       TextColor="{StaticResource Primary}" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <!-- Aparece só quando o histórico está vazio. -->
+        <Label x:Name="lbl_vazio" IsVisible="False" HorizontalTextAlignment="Center"
+               VerticalOptions="Center" Margin="30,160,30,0" Style="{StaticResource TextoSecundario}"
+               FontSize="15" Text="Nenhuma consulta ainda.&#10;Toque em “+ Nova consulta” para começar." />
+    </Grid>
+</ContentPage>

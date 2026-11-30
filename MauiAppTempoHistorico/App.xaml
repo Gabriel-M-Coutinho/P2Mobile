@@ -1,0 +1,43 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:MauiAppTempoHistorico"
+             x:Class="MauiAppTempoHistorico.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Estilo reaproveitado pelas telas: "cartão" branco com cantos arredondados e sombra. -->
+            <Style x:Key="Cartao" TargetType="Border">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+                <Setter Property="Padding" Value="14" />
+                <Setter Property="BackgroundColor"
+                        Value="{AppThemeBinding Light={StaticResource CartaoClaro}, Dark={StaticResource CartaoEscuro}}" />
+                <Setter Property="Shadow">
+                    <Shadow Brush="Black" Opacity="0.08" Radius="12" Offset="0,4" />
+                </Setter>
+            </Style>
+
+            <!-- Texto secundário (cinza) usado em datas e dicas. -->
+            <Style x:Key="TextoSecundario" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+            </Style>
+
+            <!-- Selo "SIMULADO" para consultas geradas pelo mock. -->
+            <Style x:Key="SeloSimulado" TargetType="Label">
+                <Setter Property="Text" Value="SIMULADO" />
+                <Setter Property="FontSize" Value="10" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="#E65100" />
+                <Setter Property="BackgroundColor" Value="#FFF3E0" />
+                <Setter Property="Padding" Value="6,2" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

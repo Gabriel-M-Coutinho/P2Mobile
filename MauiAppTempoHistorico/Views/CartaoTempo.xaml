@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Requisito 2: cartão que apresenta a previsão de forma customizada.
+    Ele recebe uma Consulta como BindingContext e:
+      - pinta o fundo com um degradê na cor definida pelo ícone (Consulta.Degrade);
+      - mostra o ícone oficial da OpenWeather (chuva, sol, nuvens...);
+      - mostra uma mensagem própria para o tipo de tempo (Consulta.Mensagem).
+    É um ContentView para ser reaproveitado na tela de nova consulta e na de detalhes.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppTempoHistorico.Views.CartaoTempo">
+
+    <ContentView.Resources>
+        <!-- Título e valor de cada "pílula" de detalhe. -->
+        <Style x:Key="TituloInfo" TargetType="Label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+        <Style x:Key="ValorInfo" TargetType="Label">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="Pilula" TargetType="Border">
+            <Setter Property="StrokeThickness" Value="0" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+            <Setter Property="Padding" Value="10,8" />
+            <Setter Property="BackgroundColor" Value="#33FFFFFF" />
+        </Style>
+    </ContentView.Resources>
+
+    <Border StrokeShape="RoundRectangle 24" Padding="20" StrokeThickness="0"
+            Background="{Binding Degrade}">
+        <Border.Shadow>
+            <Shadow Brush="Black" Opacity="0.2" Radius="16" Offset="0,6" />
+        </Border.Shadow>
+
+        <VerticalStackLayout Spacing="4">
+
+            <Label Style="{StaticResource SeloSimulado}" IsVisible="{Binding Simulado}"
+                   HorizontalOptions="Center" />
+
+            <Label HorizontalTextAlignment="Center" TextColor="{Binding CorTexto}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding Cidade}" FontSize="26" FontAttributes="Bold" />
+                        <Span Text="{Binding Pais, StringFormat='  {0}'}" FontSize="14" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <Label Text="{Binding DataConsulta, StringFormat='{0:dddd, dd/MM/yyyy HH:mm}'}"
+                   HorizontalTextAlignment="Center" FontSize="12" Opacity="0.85"
+                   TextColor="{Binding CorTexto}" />
+
+            <Image Source="{Binding UrlIcone}" HeightRequest="120" HorizontalOptions="Center" />
+
+            <Label Text="{Binding Temperatura, StringFormat='{}{0:0.#}°'}" FontSize="64"
+                   FontAttributes="Bold" HorizontalTextAlignment="Center"
+                   TextColor="{Binding CorTexto}" Margin="0,-15,0,0" />
+
+            <Label Text="{Binding Descricao}" FontSize="18" HorizontalTextAlignment="Center"
+                   TextColor="{Binding CorTexto}" />
+
+            <Label HorizontalTextAlignment="Center" FontSize="13" TextColor="{Binding CorTexto}" Opacity="0.9">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding TempMaxima, StringFormat='Máx {0:0}°'}" />
+                        <Span Text="   ·   " />
+                        <Span Text="{Binding TempMinima, StringFormat='Mín {0:0}°'}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <!-- Mensagem customizada conforme o ícone. -->
+            <Border Style="{StaticResource Pilula}" Margin="0,10">
+                <Label Text="{Binding Mensagem}" FontSize="15" FontAttributes="Bold"
+                       HorizontalTextAlignment="Center" TextColor="{Binding CorTexto}" />
+            </Border>
+
+            <!-- Demais dados obtidos do web service (os mesmos que foram gravados no SQLite). -->
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Sensação" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding SensacaoTermica, StringFormat='{}{0:0.#}°'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Umidade" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding Umidade, StringFormat='{0}%'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Nuvens" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding Nebulosidade, StringFormat='{0}%'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Vento" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding VelocidadeVento, StringFormat='{0:0.#} m/s'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Direção" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding DirecaoVento, StringFormat='{0}°'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Pressão" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding Pressao, StringFormat='{0} hPa'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Nascer" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding NascerDoSol, StringFormat='{0:HH:mm}'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Pôr do sol" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding PorDoSol, StringFormat='{0:HH:mm}'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource Pilula}">
+                    <VerticalStackLayout>
+                        <Label Text="Visibilidade" Style="{StaticResource TituloInfo}" TextColor="{Binding CorTexto}" />
+                        <Label Text="{Binding Visibilidade, StringFormat='{0} m'}" Style="{StaticResource ValorInfo}" TextColor="{Binding CorTexto}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

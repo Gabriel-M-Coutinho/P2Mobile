@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Mostra uma consulta antiga do histórico usando o mesmo cartão customizado (requisito 2).
+     Shell.NavBarIsVisible="False" esconde a barra nativa; o cabeçalho com "Voltar" é feito aqui. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:Views="clr-namespace:MauiAppTempoHistorico.Views"
+             x:Class="MauiAppTempoHistorico.Views.DetalheConsulta"
+             Title="Detalhes da consulta"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Border Grid.Row="0" StrokeThickness="0" StrokeShape="RoundRectangle 0,0,24,24"
+                Padding="12,14" BackgroundColor="{StaticResource Primary}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <Button Text="‹ Voltar" BackgroundColor="#33FFFFFF" TextColor="White"
+                        CornerRadius="18" Padding="12,6" Clicked="Button_Clicked_Voltar" />
+                <Label Grid.Column="1" Text="Detalhes" FontSize="20" FontAttributes="Bold"
+                       TextColor="White" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <ScrollView Grid.Row="1">
+            <!-- O BindingContext da página (uma Consulta) é herdado pelo cartão. -->
+            <Views:CartaoTempo Margin="16" />
+        </ScrollView>
+    </Grid>
+</ContentPage>
